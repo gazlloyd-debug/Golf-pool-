@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Open Golf Pool 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-darkest:  #0b1f14;
+  --bg-dark:     #132a1c;
+  --bg-mid:      #1c3a27;
+  --bg-card:     #22422e;
+  --bg-stripe:   #1a3322;
+  --green-border:#3a7d54;
+  --gold:        #c9a84c;
+  --gold-light:  #e8c96a;
+  --text-primary:#f0ede6;
+  --text-secondary:#c8d8c0;
+  --text-muted:  #90a890;
+  --score-under: #5fd68a;
+  --score-over:  #ff7b7b;
+  --score-even:  #f0ede6;
+  --badge-active-bg:#1b4d2e; --badge-active-text:#7ee8a2;
+  --badge-made-bg:  #1a3d20; --badge-made-text:  #6ad98a;
+  --badge-missed-bg:#4a1010; --badge-missed-text:#ffaaaa;
+  --badge-capped-bg:#4a2c00; --badge-capped-text:#ffcc66;
+  --badge-wd-bg:    #2a2a2a; --badge-wd-text:    #c0c0c0;
+  --danger:      #e05555;
+  --input-bg:    #f5f7f5;
+  --input-text:  #0f1f14;
+  --input-border:#7aaa8a;
+  --input-placeholder:#5a7a5a;
+  --input-focus-border:#c9a84c;
+  --input-focus-shadow:rgba(201,168,76,0.3);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg-darkest);color:var(--text-primary);min-height:100vh;font-size:15px;line-height:1.5;}
+
+/* HEADER */
+header{background:linear-gradient(160deg,#07130d 0%,#132a1c 55%,#1c3a27 100%);border-bottom:3px solid var(--gold);padding:28px 20px 22px;text-align:center;}
+.header-icon{font-size:30px;margin-bottom:8px;line-height:1;}
+header h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,5vw,38px);font-weight:900;color:var(--gold-light);letter-spacing:.03em;line-height:1.15;}
+header .subtitle{font-size:13px;color:var(--text-secondary);margin-top:6px;letter-spacing:.08em;text-transform:uppercase;}
+.live-badge{display:inline-flex;align-items:center;gap:7px;background:#6b3a0a;color:#ffe0b0;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #c07030;}
+.live-dot{width:8px;height:8px;background:#ffaa60;border-radius:50%;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.round-badge{display:inline-flex;align-items:center;gap:7px;background:#0f3d5a;color:#80d0ff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:8px;margin-left:6px;letter-spacing:.1em;text-transform:uppercase;border:1px solid #2080b0;}
+
+/* NAV */
+nav{background:var(--bg-dark);border-bottom:1px solid var(--green-border);display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:10px 12px;}
+.nav-btn{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--text-secondary);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;letter-spacing:.02em;}
+.nav-btn:hover{color:var(--text-primary);border-color:var(--gold);}
+.nav-btn.active{background:var(--gold);border-color:var(--gold);color:#0b1f14;font-weight:700;}
+
+.status-bar{background:var(--bg-dark);text-align:center;font-size:12px;color:var(--text-muted);padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.06);min-height:24px;}
+
+/* LAYOUT */
+main{max-width:860px;margin:0 auto;padding:22px 16px 80px;}
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* TYPOGRAPHY */
+.page-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold-light);margin-bottom:4px;}
+.page-sub{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+
+/* CARDS */
+.card{background:var(--bg-mid);border:1px solid var(--green-border);border-radius:12px;padding:20px;margin-bottom:16px;}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--gold-light);margin-bottom:14px;}
+.card-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+
+/* LEADERBOARD TABLE */
+.lb-table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;border:1px solid var(--green-border);}
+.lb-table thead tr{background:var(--bg-dark);}
+.lb-table th{padding:10px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);text-align:left;}
+.lb-table th.right{text-align:right;}
+.lb-table tbody tr{background:var(--bg-mid);border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .12s;}
+.lb-table tbody tr:nth-child(even){background:var(--bg-stripe);}
+.lb-table tbody tr:hover{background:var(--bg-card);}
+.lb-table tbody tr:last-child{border-bottom:none;}
+.lb-table td{padding:13px 12px;font-size:14px;color:var(--text-primary);vertical-align:middle;}
+.lb-table td.right{text-align:right;}
+
+.pos-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:700;flex-shrink:0;}
+.pos-1{background:var(--gold);color:#0b1f14;}
+.pos-2{background:#b0b0b0;color:#0b1f14;}
+.pos-3{background:#c07840;color:#0b1f14;}
+.pos-n{background:rgba(255,255,255,.12);color:var(--text-primary);}
+
+.player-name-cell{font-weight:600;font-size:15px;color:var(--text-primary);}
+.player-subs{font-size:12px;color:var(--text-secondary);margin-top:2px;}
+
+.score-large{font-family:'Roboto Mono',monospace;font-size:20px;font-weight:700;}
+.s-under{color:var(--score-under);}
+.s-over{color:var(--score-over);}
+.s-even{color:var(--score-even);}
+
+.detail-arrow{color:var(--gold);font-size:13px;opacity:.85;}
+
+/* BREAKDOWN */
+.bp-block{margin-bottom:20px;border:1px solid var(--green-border);border-radius:10px;overflow:hidden;}
+.bp-head{display:flex;justify-content:space-between;align-items:center;background:var(--bg-dark);padding:12px 16px;border-bottom:1px solid var(--green-border);}
+.bp-head-name{font-weight:700;font-size:16px;color:var(--text-primary);}
+.bp-head-score{font-family:'Roboto Mono',monospace;font-size:18px;font-weight:700;}
+.bp-col-header{display:grid;grid-template-columns:1fr 90px 80px 80px;gap:6px;padding:7px 16px;background:rgba(0,0,0,.25);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-secondary);}
+.bp-row{display:grid;grid-template-columns:1fr 90px 80px 80px;gap:6px;padding:11px 16px;border-top:1px solid rgba(255,255,255,.05);align-items:center;font-size:13px;color:var(--text-primary);}
+.bp-row.total-row{background:rgba(201,168,76,.08);border-top:1px solid var(--gold);font-weight:700;}
+.bp-right{text-align:right;font-family:'Roboto Mono',monospace;}
+.strikethrough{text-decoration:line-through;color:var(--text-muted);font-size:11px;}
+
+.cbadge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle;letter-spacing:.04em;}
+.cb-active{background:var(--badge-active-bg);color:var(--badge-active-text);}
+.cb-made{background:var(--badge-made-bg);color:var(--badge-made-text);}
+.cb-missed{background:var(--badge-missed-bg);color:var(--badge-missed-text);}
+.cb-capped{background:var(--badge-capped-bg);color:var(--badge-capped-text);}
+.cb-wd{background:var(--badge-wd-bg);color:var(--badge-wd-text);}
+.cb-unknown{background:#222;color:#aaa;}
+
+/* FORMS */
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;}
+.form-input{width:100%;background:var(--input-bg);border:2px solid var(--input-border);border-radius:8px;color:var(--input-text);font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:10px 14px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;}
+.form-input::placeholder{color:var(--input-placeholder);}
+.form-input:focus{border-color:var(--input-focus-border);box-shadow:0 0 0 3px var(--input-focus-shadow);background:#fff;}
+
+.pick-rows{display:flex;flex-direction:column;gap:10px;margin:12px 0 18px;}
+.pick-row{display:flex;gap:10px;align-items:center;}
+.pick-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#0b1f14;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.pick-wrap{position:relative;flex:1;}
+
+.g-drop{position:absolute;z-index:200;top:calc(100% + 3px);left:0;right:0;background:#fff;border:2px solid var(--gold);border-radius:8px;max-height:230px;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;}
+.g-drop.open{display:block;}
+.g-opt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;color:#0f1f14;font-weight:500;border-bottom:1px solid #e8ede8;cursor:pointer;transition:background .1s;}
+.g-opt:last-child{border-bottom:none;}
+.g-opt:hover{background:#f5f9e8;}
+.g-opt-score{font-family:'Roboto Mono',monospace;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.go-under{background:#d4f4de;color:#0f5c26;}
+.go-over{background:#fde8e8;color:#8b1a1a;}
+.go-even{background:#e8e8e8;color:#333;}
+.go-field{background:#e8eef8;color:#1a2d5a;}
+.go-mc{background:#fdecea;color:#8b1a1a;}
+.g-no-result{padding:12px 14px;font-size:13px;color:#666;text-align:center;font-style:italic;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;transition:filter .15s,transform .1s;line-height:1;}
+.btn:hover{filter:brightness(1.1);}
+.btn:active{transform:scale(.97);}
+.btn-gold{background:var(--gold);color:#0b1f14;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.28);color:var(--text-primary);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);}
+.btn-sm{font-size:12px;padding:7px 13px;}
+
+.committed-tag{display:inline-flex;align-items:center;gap:5px;background:#0f3d1f;border:1px solid #3a9a5a;color:#7ee8a2;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;}
+
+/* INFO BOXES */
+.info-box{background:rgba(201,168,76,.1);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:13px 16px;font-size:13px;color:var(--gold-light);line-height:1.65;margin-bottom:16px;}
+.info-box strong{color:#f0d080;}
+.alert-box{border-radius:8px;padding:13px 16px;font-size:14px;line-height:1.6;margin-bottom:16px;font-weight:500;}
+.alert-error{background:#3d0f0f;border:1px solid #a03030;color:#ffb8b8;}
+.alert-success{background:#0f3d1f;border:1px solid #3a8a4a;color:#a0f0b8;}
+.alert-info{background:#0f2a3d;border:1px solid #2a7a9a;color:#a0d8f0;}
+
+/* SPINNER */
+.spinner{width:38px;height:38px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;margin:48px auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{text-align:center;color:var(--text-secondary);font-size:13px;margin-top:-30px;margin-bottom:40px;}
+
+/* ADMIN */
+.admin-player-row{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.07);}
+.admin-player-row:last-child{border-bottom:none;}
+.admin-player-name{font-weight:600;color:var(--text-primary);}
+.admin-player-status{font-size:12px;color:var(--text-secondary);margin-top:2px;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal-box{background:var(--bg-mid);border:1px solid var(--gold);border-radius:14px;padding:28px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold-light);margin-bottom:14px;}
+.modal-box p{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px;}
+.modal-box strong{color:var(--text-primary);}
+.modal-box code{background:var(--bg-dark);color:var(--score-under);padding:1px 5px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:12px;}
+hr.modal-divider{border:none;border-top:1px solid rgba(255,255,255,.1);margin:14px 0;}
+
+/* score source note */
+.score-note{background:var(--bg-dark);border:1px solid var(--green-border);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text-muted);margin-top:14px;line-height:1.6;}
+.score-note strong{color:var(--text-secondary);}
+
+@media(max-width:500px){
+  .bp-col-header,.bp-row{grid-template-columns:1fr 70px 64px 64px;gap:4px;}
+  .bp-row{font-size:12px;padding:10px;}
+  .score-large{font-size:17px;}
+  .lb-table td,.lb-table th{padding:10px 8px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">⛳</div>
+  <h1>US Open Golf Pool 2026</h1>
+  <p class="subtitle">Shinnecock Hills &nbsp;·&nbsp; Southampton, NY &nbsp;·&nbsp; June 18–21, 2026</p>
+  <div>
+    <span class="live-badge"><span class="live-dot"></span>&nbsp;R3 In Progress</span>
+    <span class="round-badge">Cut: +4</span>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showScreen('leaderboard',this)">🏆 Leaderboard</button>
+  <button class="nav-btn" onclick="showScreen('breakdown',this)">📊 Breakdown</button>
+  <button class="nav-btn" onclick="showScreen('picks',this)">⛳ Picks</button>
+  <button class="nav-btn" onclick="showScreen('admin',this)">⚙️ Admin</button>
+</nav>
+<div class="status-bar" id="statusBar">Scores loaded — Round 3 in progress at Shinnecock Hills</div>
+
+<main>
+
+  <!-- LEADERBOARD -->
+  <div id="screen-leaderboard" class="screen active">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+      <div>
+        <div class="page-title">Pool Leaderboard</div>
+        <div class="page-sub">Lowest aggregate score across your 3 golfers wins</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="refreshScores()">↻ Refresh</button>
+    </div>
+    <div id="lb-spinner" style="display:none;"><div class="spinner"></div><p class="loading-text">Fetching live scores…</p></div>
+    <div id="lb-alert" style="display:none;"></div>
+    <div id="lb-content"></div>
+    <div class="info-box" style="margin-top:18px;">
+      <strong>Cut Rule:</strong> Missed cut → full score counts (shown in red, counts as-is).
+      Made cut but score worse than cut line (+4) → capped at +4.
+      Still playing → live score used.
+    </div>
+  </div>
+
+  <!-- BREAKDOWN -->
+  <div id="screen-breakdown" class="screen">
+    <div class="page-title">Score Breakdown</div>
+    <div class="page-sub">Full detail for each player — verify your aggregate is correct</div>
+    <div id="bd-content"></div>
+  </div>
+
+  <!-- PICKS -->
+  <div id="screen-picks" class="screen">
+    <div class="page-title">Player Picks</div>
+    <div class="page-sub">Search and select 3 golfers, then commit your picks</div>
+    <div id="picks-content"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="screen-admin" class="screen">
+    <div class="page-title">Admin</div>
+    <div class="page-sub">Manage players, set the cut line, and share the pool</div>
+
+    <div class="card">
+      <div class="card-title">Add a Player</div>
+      <div class="form-group">
+        <label class="form-label" for="newPlayerName">Player name</label>
+        <input class="form-input" id="newPlayerName" placeholder="e.g. Gareth" onkeydown="if(event.key==='Enter')addPlayer()">
+      </div>
+      <button class="btn btn-gold" onclick="addPlayer()">+ Add Player</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Players in the Pool</div>
+      <div id="adminPlayerList"><p style="color:var(--text-muted);font-size:13px;">No players yet.</p></div>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);">
+        <div class="section-label">Cut Line Override</div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">Current cut line: <strong style="color:var(--gold-light);">+4</strong>. Override if it changes.</p>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input class="form-input" id="cutLineInput" type="number" placeholder="e.g. 4" style="max-width:110px;">
+          <button class="btn btn-ghost btn-sm" onclick="saveCutLine()">Save</button>
+          <span id="cutSaved" style="display:none;color:var(--score-under);font-size:13px;font-weight:600;">✓ Saved</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Share the Pool</div>
+      <div class="info-box">
+        <strong>Recommended:</strong> Export below, then publish to GitHub Pages (free) for a live URL your friends can bookmark. Full instructions in the Sharing Guide.
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="exportHTML()">⬇ Export File</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('shareModal').classList.add('open')">📋 Sharing Guide</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ Score Source</div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+        The app uses the <strong style="color:var(--text-primary);">Anthropic Claude API with live web search</strong> to fetch scores —
+        this bypasses all CORS restrictions that block direct calls to CBS/ESPN from a browser.
+        On page load and when you press Refresh, Claude searches the web for the latest US Open leaderboard and returns structured scores.
+      </p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-top:8px;">
+        <strong style="color:var(--score-over);">Important:</strong> This API call only works when the file is open in the Claude.ai artifact viewer 
+        (where the API key is auto-injected). When shared as a standalone HTML file, scores will show the last saved snapshot.
+        To refresh for friends: re-export after refreshing scores here.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--score-over);">⚠ Danger Zone</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Reset picks or remove all players.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-danger btn-sm" onclick="resetPicks()">Reset Picks</button>
+        <button class="btn btn-danger btn-sm" onclick="removeAllPlayers()">Remove All Players</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- SHARE MODAL -->
+<div class="modal-bg" id="shareModal">
+  <div class="modal-box">
+    <h3>📤 Sharing Guide</h3>
+    <p><strong>Option A — GitHub Pages (best, free, live URL)</strong></p>
+    <p>
+      1. Create a free account at <strong>github.com</strong><br>
+      2. Click <strong>New repository</strong> → name it <code>golf-pool</code> → Public → Create<br>
+      3. Click <strong>Upload files</strong> → drag in the exported HTML → rename to <code>index.html</code> → Commit<br>
+      4. <strong>Settings → Pages → Source: main branch → Save</strong><br>
+      5. Your URL: <code>https://YOURUSERNAME.github.io/golf-pool/</code><br>
+      6. Share via WhatsApp / email / SMS — everyone sees the latest saved scores
+    </p>
+    <p style="margin-top:8px;color:#ffaa60;font-size:12px;">Note: Shared files show the score snapshot from when you last exported. Re-export after refreshing to update friends' copies.</p>
+    <hr class="modal-divider">
+    <p><strong>Option B — WhatsApp file attachment</strong></p>
+    <p>Send the HTML file directly in your WhatsApp group. Recipients tap it and open in their phone browser.</p>
+    <hr class="modal-divider">
+    <p><strong>Option C — Google Drive</strong></p>
+    <p>Upload to Drive → right-click → Share → Anyone with the link.</p>
+    <div style="margin-top:18px;text-align:right;">
+      <button class="btn btn-gold" onclick="document.getElementById('shareModal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  LIVE SCORES — seeded with real R3 data
+//  Source: PGA Tour / CBS Sports / Golf Monthly
+//  Round 3 in progress at Shinnecock Hills, 20 June 2026
+//  Cut line: +4 (players at +5 or worse missed cut)
+// ═══════════════════════════════════════════
+const SEEDED_SCORES = {
+  // ── STILL IN TOURNAMENT (made cut, R3 in progress) ──
+  "scottie scheffler":   {displayName:"Scottie Scheffler",  toPar:1,  position:"T22", status:"active", thru:"1"},
+  "rory mcilroy":        {displayName:"Rory McIlroy",        toPar:0,  position:"T7",  status:"active", thru:"5"},
+  "xander schauffele":   {displayName:"Xander Schauffele",   toPar:-3, position:"T2",  status:"active", thru:"6"},
+  "matt fitzpatrick":    {displayName:"Matt Fitzpatrick",    toPar:-3, position:"T2",  status:"active", thru:"R2"},
+  "tommy fleetwood":     {displayName:"Tommy Fleetwood",     toPar:0,  position:"T7",  status:"active", thru:"5"},
+  "cameron young":       {displayName:"Cameron Young",       toPar:-1, position:"T10", status:"active", thru:"R2"},
+  "justin rose":         {displayName:"Justin Rose",         toPar:2,  position:"T28", status:"active", thru:"R2"},
+  "ben griffin":         {displayName:"Ben Griffin",         toPar:3,  position:"T36", status:"active", thru:"R2"},
+  // ── MISSED CUT ──
+  "cameron smith":       {displayName:"Cameron Smith",       toPar:6,  position:"MC",  status:"cut",    thru:"F"},
+  "min woo lee":         {displayName:"Min Woo Lee",         toPar:7,  position:"MC",  status:"cut",    thru:"F"},
+  "adam scott":          {displayName:"Adam Scott",          toPar:8,  position:"MC",  status:"cut",    thru:"F"},
+};
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+const STORE = 'usOpenPool2026v3';
+let S = {
+  players: [],
+  scores: {},
+  cutLine: 4,
+  lastFetch: null
+};
+
+function loadState() {
+  try {
+    const r = localStorage.getItem(STORE);
+    if (r) S = {...S, ...JSON.parse(r)};
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e) {}
+}
+
+function initDefaultState() {
+  // Only seed if players list is empty
+  if (S.players.length > 0) return;
+
+  S.scores = SEEDED_SCORES;
+  S.cutLine = 4;
+  S.lastFetch = new Date().toISOString();
+
+  S.players = [
+    {
+      id: 'p1', name: 'Jim',
+      picks: [{name:'Scottie Scheffler'},{name:'Cameron Young'},{name:'Cameron Smith'}],
+      committed: true
+    },
+    {
+      id: 'p2', name: 'Shint',
+      picks: [{name:'Justin Rose'},{name:'Min Woo Lee'},{name:'Tommy Fleetwood'}],
+      committed: true
+    },
+    {
+      id: 'p3', name: 'Beej',
+      picks: [{name:'Rory McIlroy'},{name:'Tommy Fleetwood'},{name:'Adam Scott'}],
+      committed: true
+    },
+    {
+      id: 'p4', name: 'Gaz',
+      picks: [{name:'Xander Schauffele'},{name:'Matt Fitzpatrick'},{name:'Ben Griffin'}],
+      committed: true
+    }
+  ];
+  saveState();
+}
+
+// ═══════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'leaderboard' || name === 'breakdown') renderScoreScreens();
+  if (name === 'picks') renderPicks();
+  if (name === 'admin') renderAdmin();
+}
+
+// ═══════════════════════════════════════════
+//  SCORE REFRESH via Claude API + web search
+// ═══════════════════════════════════════════
+let fetching = false;
+
+async function refreshScores() {
+  if (fetching) return;
+  fetching = true;
+  setStatus('Fetching live scores via Claude AI…');
+  showAlert('lb-alert', 'Searching for latest US Open scores…', 'info');
+
+  try {
+    const prompt = `Search the web right now for the current 2026 US Open golf tournament leaderboard at Shinnecock Hills.
+Return ONLY a JSON object (no markdown fences, no explanation text) in this exact format:
+{
+  "cutLine": <integer, to-par e.g. 4 for +4>,
+  "round": <integer, current round 1-4>,
+  "players": [
+    {"name":"Full Name","toPar":<integer>,"position":"T1","status":"active|cut|wd","thru":"F or hole number"},
+    ...more players...
+  ]
+}
+Include all players. status: "active"=playing or completed and made cut, "cut"=missed cut, "wd"=withdrew.
+toPar as integer: -5 = five under, +3 = three over, 0 = even par. Return raw JSON only, no other text.`;
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-ipc-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 8000,
+        tools: [{type: 'web_search_20250305', name: 'web_search'}],
+        messages: [{role: 'user', content: prompt}]
+      })
+    });
+
+    if (!resp.ok) throw new Error('API ' + resp.status);
+    const data = await resp.json();
+
+    // Find the text block
+    let jsonStr = '';
+    for (const block of (data.content || [])) {
+      if (block.type === 'text' && block.text) { jsonStr = block.text.trim(); break; }
+    }
+    jsonStr = jsonStr.replace(/^```json\s*/i,'').replace(/```\s*$/,'').trim();
+    const j0 = jsonStr.indexOf('{'), j1 = jsonStr.lastIndexOf('}');
+    if (j0 !== -1 && j1 !== -1) jsonStr = jsonStr.slice(j0, j1 + 1);
+
+    const parsed = JSON.parse(jsonStr);
+    const newScores = {};
+    for (const p of (parsed.players || [])) {
+      newScores[p.name.toLowerCase().trim()] = {
+        displayName: p.name,
+        toPar: parseInt(p.toPar) || 0,
+        position: p.position || '',
+        status: (p.status || 'active').toLowerCase(),
+        thru: String(p.thru || '')
+      };
+    }
+    S.scores = newScores;
+    if (parsed.cutLine != null) S.cutLine = parseInt(parsed.cutLine);
+    S.lastFetch = new Date().toISOString();
+    saveState();
+    setStatus('✓ Live scores updated · ' + formatTime(S.lastFetch) + ' · ' + Object.keys(newScores).length + ' players');
+    showAlert('lb-alert', null);
+  } catch(err) {
+    console.error('Refresh error:', err);
+    // Fall back to seeded scores silently
+    if (Object.keys(S.scores).length === 0) S.scores = SEEDED_SCORES;
+    setStatus('Using saved scores (API refresh unavailable in standalone mode) · Last saved: ' + formatTime(S.lastFetch));
+    showAlert('lb-alert', null);
+  } finally {
+    fetching = false;
+    renderScoreScreens();
+  }
+}
+
+function setStatus(msg) {
+  const el = document.getElementById('statusBar');
+  if (el) el.textContent = msg;
+}
+
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!msg) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.className = 'alert-box alert-' + (type || 'error');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function formatTime(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ═══════════════════════════════════════════
+//  SCORE LOGIC
+// ═══════════════════════════════════════════
+function lookupGolfer(name) {
+  const key = name.trim().toLowerCase();
+  if (S.scores[key]) return S.scores[key];
+  const last = key.split(' ').pop();
+  if (last && last.length > 2) {
+    const match = Object.entries(S.scores).find(([k]) => k.split(' ').pop() === last);
+    if (match) return match[1];
+  }
+  // Fuzzy: contains
+  const fuzzy = Object.entries(S.scores).find(([k]) => k.includes(key) || key.includes(k));
+  return fuzzy ? fuzzy[1] : null;
+}
+
+function effectiveScore(gd) {
+  if (!gd) return {score:0, note:'Not found', unknown:true};
+  const raw = gd.toPar;
+  const st = gd.status;
+  if (st === 'wd' || st === 'withdrawn' || st === 'dq')
+    return {score:raw, note:'WD/DQ', wd:true};
+  if (st === 'cut')
+    return {score:raw, note:'Missed Cut', missed:true};
+  const cl = S.cutLine;
+  if (cl != null && raw > cl)
+    return {score:cl, rawScore:raw, note:'Capped +'+cl, capped:true};
+  return {score:raw, note: st==='active'?'Active':'Made Cut', active: st==='active'};
+}
+
+function playerAggregate(player) {
+  if (!player.committed) return null;
+  let total = 0;
+  const details = player.picks.map(pk => {
+    const gd = lookupGolfer(pk.name);
+    const eff = effectiveScore(gd);
+    total += eff.score;
+    return {golfer:pk.name, gd, eff};
+  });
+  return {total, details};
+}
+
+function fmtScore(n) { if(n===0)return'E'; return(n>0?'+':'')+n; }
+function sCls(n) { return n<0?'s-under':n>0?'s-over':'s-even'; }
+
+// ═══════════════════════════════════════════
+//  RENDER: LEADERBOARD
+// ═══════════════════════════════════════════
+function renderScoreScreens() { renderLeaderboard(); renderBreakdown(); }
+
+function renderLeaderboard() {
+  const el = document.getElementById('lb-content');
+  const committed = S.players.filter(p => p.committed);
+  if (!committed.length) {
+    el.innerHTML = '<div class="info-box">No committed picks yet — head to <strong>Picks</strong> to add golfer selections.</div>';
+    return;
+  }
+  const rows = committed
+    .map(p => { const a = playerAggregate(p); return {p, total:a?a.total:0, a}; })
+    .sort((a,b) => a.total - b.total);
+
+  let html = `<table class="lb-table"><thead><tr>
+    <th>Pos</th><th>Player</th><th class="right">Score</th><th></th>
+  </tr></thead><tbody>`;
+
+  rows.forEach(({p,total}, i) => {
+    const pos = i+1;
+    const pc = pos===1?'pos-1':pos===2?'pos-2':pos===3?'pos-3':'pos-n';
+    const subs = p.picks.map(pk => pk.name.split(' ').pop()).join(', ');
+    html += `<tr onclick="jumpToBreakdown('${p.id}')">
+      <td><span class="pos-badge ${pc}">${pos}</span></td>
+      <td><div class="player-name-cell">${p.name}</div><div class="player-subs">${subs}</div></td>
+      <td class="right"><span class="score-large ${sCls(total)}">${fmtScore(total)}</span></td>
+      <td class="right"><span class="detail-arrow">Details →</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+//  RENDER: BREAKDOWN
+// ═══════════════════════════════════════════
+function jumpToBreakdown(playerId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-breakdown').classList.add('active');
+  document.querySelectorAll('.nav-btn')[1].classList.add('active');
+  renderBreakdown(playerId);
+  setTimeout(() => {
+    const el = document.getElementById('bp-'+playerId);
+    if (el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }, 80);
+}
+
+function renderBreakdown(highlightId) {
+  const el = document.getElementById('bd-content');
+  const committed = S.players.filter(p => p.committed);
+  if (!committed.length) {
+    el.innerHTML = '<div class="info-box">No committed picks yet.</div>';
+    return;
+  }
+  const rows = committed
+    .map(p => { const a = playerAggregate(p); return {p, total:a?a.total:0, a}; })
+    .sort((a,b) => a.total - b.total);
+
+  let html = '';
+  rows.forEach(({p, total, a}) => {
+    const hl = p.id === highlightId ? 'border:2px solid var(--gold);' : '';
+    html += `<div class="bp-block" id="bp-${p.id}" style="${hl}">
+      <div class="bp-head">
+        <div class="bp-head-name">${p.name}</div>
+        <div class="bp-head-score ${sCls(total)}">${fmtScore(total)}</div>
+      </div>
+      <div class="bp-col-header">
+        <div>Golfer</div>
+        <div style="text-align:right">Thru / Status</div>
+        <div style="text-align:right">Actual</div>
+        <div style="text-align:right">Counted</div>
+      </div>`;
+
+    (a ? a.details : []).forEach(d => {
+      const {gd, eff} = d;
+      const thruStr = gd ? (gd.status==='cut'?'MC':gd.thru||'—') : '—';
+      const actualStr = gd ? fmtScore(gd.toPar) : '—';
+      const countedStr = fmtScore(eff.score);
+
+      let badge = '';
+      if (eff.unknown)  badge = '<span class="cbadge cb-unknown">?</span>';
+      else if (eff.wd)      badge = '<span class="cbadge cb-wd">WD</span>';
+      else if (eff.missed)  badge = '<span class="cbadge cb-missed">MC</span>';
+      else if (eff.capped)  badge = '<span class="cbadge cb-capped">CAPPED</span>';
+      else if (eff.active)  badge = '<span class="cbadge cb-active">LIVE</span>';
+      else                   badge = '<span class="cbadge cb-made">CUT ✓</span>';
+
+      const actualHtml = eff.capped
+        ? `<span class="strikethrough">${actualStr}</span>`
+        : `<span class="${sCls(gd?gd.toPar:0)}">${actualStr}</span>`;
+
+      html += `<div class="bp-row">
+        <div>${d.golfer}${badge}</div>
+        <div class="bp-right" style="font-size:12px;color:var(--text-muted)">${thruStr}</div>
+        <div class="bp-right">${actualHtml}</div>
+        <div class="bp-right ${sCls(eff.score)}">${countedStr}</div>
+      </div>`;
+    });
+
+    html += `<div class="bp-row total-row">
+      <div>Aggregate Total</div><div></div><div></div>
+      <div class="bp-right ${sCls(total)}" style="font-size:16px;">${fmtScore(total)}</div>
+    </div></div>`;
+  });
+  el.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+//  RENDER: PICKS
+// ═══════════════════════════════════════════
+function renderPicks() {
+  const el = document.getElementById('picks-content');
+  if (!S.players.length) {
+    el.innerHTML = '<div class="info-box">Add players in the <strong>Admin</strong> tab first.</div>';
+    return;
+  }
+  el.innerHTML = S.players.map(p => buildPickCard(p)).join('');
+}
+
+function buildPickCard(p) {
+  if (p.committed) {
+    const list = p.picks.map(g => {
+      const gd = lookupGolfer(g.name);
+      const statusTag = gd && gd.status==='cut'
+        ? ' <span style="font-size:11px;color:var(--score-over);">(MC)</span>'
+        : gd ? '' : '';
+      return `<li style="padding:5px 0;color:var(--score-under);font-weight:500;">⛳ ${g.name}${statusTag}</li>`;
+    }).join('');
+    return `<div class="card">
+      <div class="card-row">
+        <div class="card-title" style="margin-bottom:0">${p.name}</div>
+        <span class="committed-tag">✓ Committed</span>
+      </div>
+      <ul style="list-style:none;padding:0;margin:10px 0 14px;">${list}</ul>
+      <button class="btn btn-ghost btn-sm" onclick="uncommit('${p.id}')">✏ Edit Picks</button>
+    </div>`;
+  }
+
+  const picks = [...p.picks];
+  while (picks.length < 3) picks.push({name:''});
+
+  const rows = picks.slice(0,3).map((g,i) => `
+    <div class="pick-row">
+      <span class="pick-num">${i+1}</span>
+      <div class="pick-wrap">
+        <input class="form-input golfer-inp" type="text"
+          data-pid="${p.id}" data-idx="${i}"
+          value="${escHtml(g.name)}"
+          placeholder="Type golfer name…"
+          autocomplete="off"
+          oninput="onGInput(this)"
+          onfocus="onGInput(this)"
+          onblur="onGBlur(this)">
+        <div class="g-drop" id="gd-${p.id}-${i}"></div>
+      </div>
+    </div>`).join('');
+
+  return `<div class="card" id="card-${p.id}">
+    <div class="card-title">${p.name}</div>
+    <div class="pick-rows">${rows}</div>
+    <button class="btn btn-gold" onclick="commitPicks('${p.id}')">✓ Commit Picks</button>
+  </div>`;
+}
+
+function escHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Static fallback field list ──
+const STATIC_FIELD = [
+  "Scottie Scheffler","Rory McIlroy","Xander Schauffele","Collin Morikawa","Viktor Hovland",
+  "Jon Rahm","Patrick Cantlay","Ludvig Åberg","Tommy Fleetwood","Bryson DeChambeau",
+  "Shane Lowry","Jordan Spieth","Justin Thomas","Max Homa","Tony Finau",
+  "Jason Day","Hideki Matsuyama","Brooks Koepka","Dustin Johnson","Phil Mickelson",
+  "Adam Scott","Matt Fitzpatrick","Tyrrell Hatton","Sepp Straka","Keegan Bradley",
+  "Russell Henley","Brian Harman","Billy Horschel","Wyndham Clark","Cameron Young",
+  "Sahith Theegala","Tom Kim","Chris Kirk","Ben Griffin","Cameron Smith",
+  "Corey Conners","Taylor Pendrith","Emiliano Grillo","Sungjae Im","Si Woo Kim",
+  "Alex Noren","Thomas Detry","Nicolai Højgaard","Rasmus Højgaard","Robert MacIntyre",
+  "Min Woo Lee","Akshay Bhatia","Harris English","Luke List","Davis Riley",
+  "Kurt Kitayama","Nick Taylor","Adam Hadwin","Mackenzie Hughes","Aaron Rai",
+  "Ryan Fox","Sam Burns","Denny McCarthy","Justin Rose","J.J. Spaun",
+  "Maverick McNealy","Sam Stevens","Collin Morikawa","Harry Higgs","Greyson Sigg",
+  "Ben Kohles","Jordan Spieth","Joaquin Niemann","Matt McCarty","Chris Gotterup"
+];
+
+function getDropdownField() {
+  const live = Object.values(S.scores);
+  if (live.length > 0) {
+    return live.map(s => ({name:s.displayName, toPar:s.toPar, position:s.position, status:s.status, live:true}));
+  }
+  return STATIC_FIELD.map(n => ({name:n, toPar:null, live:false}));
+}
+
+function onGInput(inp) {
+  const val = inp.value.trim().toLowerCase();
+  const pid = inp.dataset.pid;
+  const idx = inp.dataset.idx;
+  const drop = document.getElementById(`gd-${pid}-${idx}`);
+  if (!drop) return;
+  if (val.length < 2) { drop.classList.remove('open'); return; }
+
+  const field = getDropdownField();
+  const matches = field.filter(g => g.name.toLowerCase().includes(val)).slice(0,15);
+
+  if (!matches.length) {
+    drop.innerHTML = '<div class="g-no-result">No golfers match — try different spelling</div>';
+    drop.classList.add('open'); return;
+  }
+
+  drop.innerHTML = matches.map(m => {
+    const safe = m.name.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    let tag = '';
+    if (m.live && m.toPar !== null) {
+      const missed = m.status === 'cut';
+      if (missed) {
+        tag = `<span class="g-opt-score go-mc">MC ${fmtScore(m.toPar)}</span>`;
+      } else {
+        const cls = m.toPar<0?'go-under':m.toPar>0?'go-over':'go-even';
+        tag = `<span class="g-opt-score ${cls}">${m.position||''} ${fmtScore(m.toPar)}</span>`;
+      }
+    } else {
+      tag = `<span class="g-opt-score go-field">Field</span>`;
+    }
+    return `<div class="g-opt" onmousedown="selectGolfer('${pid}','${idx}','${safe}')">
+      <span>${m.name}</span>${tag}
+    </div>`;
+  }).join('');
+  drop.classList.add('open');
+}
+
+function onGBlur(inp) {
+  setTimeout(() => {
+    const drop = document.getElementById(`gd-${inp.dataset.pid}-${inp.dataset.idx}`);
+    if (drop) drop.classList.remove('open');
+  }, 220);
+}
+
+function selectGolfer(pid, idx, name) {
+  const inp = document.querySelector(`.golfer-inp[data-pid="${pid}"][data-idx="${idx}"]`);
+  if (inp) {
+    inp.value = name;
+    inp.style.borderColor = '#3a9a5a'; inp.style.background = '#f0fff4';
+    setTimeout(() => { inp.style.borderColor=''; inp.style.background=''; }, 900);
+  }
+  const drop = document.getElementById(`gd-${pid}-${idx}`);
+  if (drop) drop.classList.remove('open');
+}
+
+function commitPicks(pid) {
+  const p = S.players.find(x => x.id === pid);
+  if (!p) return;
+  const inps = document.querySelectorAll(`.golfer-inp[data-pid="${pid}"]`);
+  const picks = Array.from(inps).map(i => ({name:i.value.trim()})).filter(g => g.name);
+  if (picks.length < 3) {
+    alert('Please select all 3 golfers before committing.\n\nTip: type a name and choose from the dropdown to avoid misspellings.');
+    return;
+  }
+  const known = getDropdownField().map(g => g.name.toLowerCase());
+  const unknown = picks.filter(pk => !known.some(k => k === pk.name.toLowerCase()));
+  if (unknown.length) {
+    if (!confirm(`"${unknown.map(u=>u.name).join(', ')}" wasn't recognised in the field.\n\nThis may be a spelling issue — scores won't load for unrecognised names.\n\nCommit anyway?`)) return;
+  }
+  p.picks = picks; p.committed = true;
+  saveState(); renderPicks();
+}
+
+function uncommit(pid) {
+  const p = S.players.find(x => x.id === pid);
+  if (p) { p.committed = false; saveState(); renderPicks(); }
+}
+
+// ═══════════════════════════════════════════
+//  ADMIN
+// ═══════════════════════════════════════════
+function renderAdmin() {
+  const el = document.getElementById('adminPlayerList');
+  if (!S.players.length) {
+    el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">No players added yet.</p>';
+  } else {
+    el.innerHTML = S.players.map(p => `
+      <div class="admin-player-row">
+        <div>
+          <div class="admin-player-name">${p.name}</div>
+          <div class="admin-player-status">${p.committed ? '✓ Picks committed: '+p.picks.map(g=>g.name).join(', ') : 'Picks not yet committed'}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="removePlayer('${p.id}')">Remove</button>
+      </div>`).join('');
+  }
+  const cli = document.getElementById('cutLineInput');
+  if (cli && S.cutLine != null) cli.value = S.cutLine;
+}
+
+function addPlayer() {
+  const inp = document.getElementById('newPlayerName');
+  const name = inp.value.trim();
+  if (!name) return;
+  S.players.push({id:'p'+(Date.now().toString(36)), name, picks:[], committed:false});
+  inp.value = '';
+  saveState(); renderAdmin();
+}
+
+function removePlayer(id) {
+  if (!confirm('Remove this player?')) return;
+  S.players = S.players.filter(p => p.id !== id);
+  saveState(); renderAdmin();
+}
+
+function removeAllPlayers() {
+  if (!confirm('Remove ALL players? This cannot be undone.')) return;
+  S.players = []; saveState(); renderAdmin();
+}
+
+function resetPicks() {
+  if (!confirm('Reset all picks? Player names are kept.')) return;
+  S.players.forEach(p => { p.picks = []; p.committed = false; });
+  saveState(); renderAdmin();
+}
+
+function saveCutLine() {
+  const v = parseInt(document.getElementById('cutLineInput').value);
+  if (isNaN(v)) return;
+  S.cutLine = v; saveState();
+  const el = document.getElementById('cutSaved');
+  el.style.display = 'inline';
+  setTimeout(() => el.style.display='none', 2500);
+  renderScoreScreens();
+}
+
+// ═══════════════════════════════════════════
+//  EXPORT
+// ═══════════════════════════════════════════
+function exportHTML() {
+  const seed = `<script>window.__SEED__=${JSON.stringify(S)};<\/script>`;
+  const html = document.documentElement.outerHTML.replace('</head>', seed + '</head>');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download = 'us-open-pool-2026.html';
+  a.click();
+}
+
+// ═══════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════
+loadState();
+if (window.__SEED__) { S = {...S,...window.__SEED__}; saveState(); }
+initDefaultState();
+
+// Initial render with seeded/saved scores
+renderLeaderboard();
+renderBreakdown();
+setStatus('Scores loaded — Round 3 in progress · Cut: +4 · Last updated: ' + formatTime(S.lastFetch));
+
+// Attempt live refresh (works in Claude.ai artifact viewer)
+refreshScores();
+</script>
+</body>
+</html>
